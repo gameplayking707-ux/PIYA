@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1071592433867",
+    "project_id": "piya-f04fc",
+    "storage_bucket": "piya-f04fc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1071592433867:android:022c1185a01cd682e2534e",
+        "android_client_info": {
+          "package_name": "com.piya.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCtYaJH0j-G_l2It3-t3-0WEDrJXI54tW0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

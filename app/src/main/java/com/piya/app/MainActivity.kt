@@ -1,3 +1,4 @@
+
 package com.piya.app
 
 import android.app.Activity
@@ -10,7 +11,10 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        showLogin()
+    }
 
+    private fun showLogin() {
         val layout = LinearLayout(this)
         layout.orientation = LinearLayout.VERTICAL
         layout.gravity = Gravity.CENTER
@@ -33,10 +37,66 @@ class MainActivity : Activity() {
         val login = Button(this)
         login.text = "LOGIN"
 
+        val register = Button(this)
+        register.text = "CREATE ACCOUNT"
+
+        login.setOnClickListener {
+            Toast.makeText(this, "Login setup coming soon!", Toast.LENGTH_SHORT).show()
+        }
+
+        register.setOnClickListener {
+            showRegister()
+        }
+
         layout.addView(title)
         layout.addView(email)
         layout.addView(password)
         layout.addView(login)
+        layout.addView(register)
+
+        setContentView(layout)
+    }
+
+    private fun showRegister() {
+        val layout = LinearLayout(this)
+        layout.orientation = LinearLayout.VERTICAL
+        layout.gravity = Gravity.CENTER
+        layout.setPadding(30, 30, 30, 30)
+
+        val title = TextView(this)
+        title.text = "PIYA REGISTER ❤️"
+        title.textSize = 28f
+
+        val name = EditText(this)
+        name.hint = "Your name"
+
+        val email = EditText(this)
+        email.hint = "Email"
+
+        val password = EditText(this)
+        password.hint = "Create password"
+        password.inputType = 129
+
+        val create = Button(this)
+        create.text = "REGISTER"
+
+        val back = Button(this)
+        back.text = "BACK TO LOGIN"
+
+        create.setOnClickListener {
+            Toast.makeText(this, "Account registration setup coming soon!", Toast.LENGTH_LONG).show()
+        }
+
+        back.setOnClickListener {
+            showLogin()
+        }
+
+        layout.addView(title)
+        layout.addView(name)
+        layout.addView(email)
+        layout.addView(password)
+        layout.addView(create)
+        layout.addView(back)
 
         setContentView(layout)
     }

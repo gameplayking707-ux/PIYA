@@ -9,95 +9,88 @@ import android.widget.*
 
 class MainActivity : Activity() {
 
+    private val blue = Color.rgb(65, 95, 220)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        showLogin()
+        showHome()
     }
 
-    private fun showLogin() {
+    private fun showHome() {
         val layout = LinearLayout(this)
         layout.orientation = LinearLayout.VERTICAL
         layout.gravity = Gravity.CENTER
-        layout.setPadding(30, 30, 30, 30)
+        layout.setPadding(25, 30, 25, 30)
         layout.setBackgroundColor(Color.WHITE)
 
         val title = TextView(this)
         title.text = "PIYA ❤️"
-        title.textSize = 36f
-        title.setTextColor(Color.BLUE)
+        title.textSize = 38f
+        title.setTextColor(blue)
         title.gravity = Gravity.CENTER
 
-        val email = EditText(this)
-        email.hint = "Enter your email"
-
-        val password = EditText(this)
-        password.hint = "Enter password"
-        password.inputType = 129
-
-        val login = Button(this)
-        login.text = "LOGIN"
-
-        val register = Button(this)
-        register.text = "CREATE ACCOUNT"
-
-        login.setOnClickListener {
-            Toast.makeText(this, "Login setup coming soon!", Toast.LENGTH_SHORT).show()
-        }
-
-        register.setOnClickListener {
-            showRegister()
-        }
+        val subtitle = TextView(this)
+        subtitle.text = "Connect • Chat • Friendship"
+        subtitle.textSize = 16f
+        subtitle.gravity = Gravity.CENTER
+        subtitle.setTextColor(Color.DKGRAY)
 
         layout.addView(title)
-        layout.addView(email)
-        layout.addView(password)
-        layout.addView(login)
-        layout.addView(register)
+        layout.addView(subtitle)
+
+        addButton(layout, "🎲  RANDOM CHAT") {
+            showMessage("Random Chat")
+        }
+
+        addButton(layout, "💬  FRIENDS CHAT") {
+            showMessage("Friends Chat")
+        }
+
+        addButton(layout, "🎙️  VOICE CALL") {
+            showMessage("Voice Call")
+        }
+
+        addButton(layout, "👩‍❤️‍👨  GENDER CONNECT") {
+            showMessage("Gender Connect")
+        }
+
+        addButton(layout, "🖼️  GALLERY") {
+            showMessage("Gallery")
+        }
+
+        addButton(layout, "⚙️  SETTINGS") {
+            showMessage("Settings")
+        }
 
         setContentView(layout)
     }
 
-    private fun showRegister() {
-        val layout = LinearLayout(this)
-        layout.orientation = LinearLayout.VERTICAL
-        layout.gravity = Gravity.CENTER
-        layout.setPadding(30, 30, 30, 30)
+    private fun addButton(
+        layout: LinearLayout,
+        label: String,
+        action: () -> Unit
+    ) {
+        val button = Button(this)
+        button.text = label
+        button.textSize = 16f
+        button.setTextColor(Color.WHITE)
+        button.setBackgroundColor(blue)
 
-        val title = TextView(this)
-        title.text = "PIYA REGISTER ❤️"
-        title.textSize = 28f
+        val params = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            58
+        )
+        params.setMargins(0, 12, 0, 0)
 
-        val name = EditText(this)
-        name.hint = "Your name"
+        layout.addView(button, params)
+        button.setOnClickListener { action() }
+    }
 
-        val email = EditText(this)
-        email.hint = "Email"
-
-        val password = EditText(this)
-        password.hint = "Create password"
-        password.inputType = 129
-
-        val create = Button(this)
-        create.text = "REGISTER"
-
-        val back = Button(this)
-        back.text = "BACK TO LOGIN"
-
-        create.setOnClickListener {
-            Toast.makeText(this, "Account registration setup coming soon!", Toast.LENGTH_LONG).show()
-        }
-
-        back.setOnClickListener {
-            showLogin()
-        }
-
-        layout.addView(title)
-        layout.addView(name)
-        layout.addView(email)
-        layout.addView(password)
-        layout.addView(create)
-        layout.addView(back)
-
-        setContentView(layout)
+    private fun showMessage(name: String) {
+        Toast.makeText(
+            this,
+            "$name - Coming Soon ❤️",
+            Toast.LENGTH_SHORT
+        ).show()
     }
 }
